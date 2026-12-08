@@ -16,8 +16,9 @@ export class AutoAnimateDirective {
   readonly options = input<Partial<AutoAnimateOptions>>({});
 
   constructor(el: ElementRef) {
-    effect(() => {
-      autoAnimate(el.nativeElement, this.options());
+    effect((onCleanup) => {
+      const controller = autoAnimate(el.nativeElement, this.options());
+      onCleanup(() => controller.destroy?.());
     });
   }
 }
